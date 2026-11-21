@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import SectionTitle from './SectionTitle';
 import { USE_API, postJson } from '../api';
+import { tx } from '../extraTexts';
 
 export default function Contact() {
-  const { t } = useApp();
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const { t, lang } = useApp();
+  const x = (k) => tx(t, lang, k);
+  const [form, setForm] = useState({ name: '', email: '', message: '', code: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [codeCheck, setCodeCheck] = useState('none');
   const [busy, setBusy] = useState(false);
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -20,6 +23,7 @@ export default function Contact() {
     if (form.message.trim().length < 10) err.message = t('errMessage');
     setErrors(err);
     setSent(false);
+    setCodeCheck('none');
     if (Object.keys(err).length > 0) return;
 
     if (USE_API) {
@@ -27,6 +31,7 @@ export default function Contact() {
       try {
         const res = await postJson('/api/messages', form);
         if (!res.ok) throw new Error('failed');
+        setCodeCheck(res.data?.codeCheck || 'none');
       } catch {
         setErrors({ message: t('sendFail') });
         setBusy(false);
@@ -35,7 +40,7 @@ export default function Contact() {
       setBusy(false);
     }
     setSent(true);
-    setForm({ name: '', email: '', message: '' });
+    setForm({ name: '', email: '', message: '', code: '' });
   };
 
   return (
@@ -53,13 +58,24 @@ export default function Contact() {
             <input id="email" name="email" type="email" dir="ltr" value={form.email} onChange={change} />
             {errors.email && <span className="err">{errors.email}</span>}
           </div>
+          {USE_API && (
+            <div className="field">
+              <label htmlFor="code">{x('formCode')}</label>
+              <input id="code" name="code" dir="ltr" placeholder="FORGE-XXXXXX" autoComplete="off" value={form.code} onChange={change} />
+              <small className="hint">{x('formCodeHint')}</small>
+            </div>
+          )}
           <div className="field">
             <label htmlFor="message">{t('formMessage')}</label>
             <textarea id="message" name="message" rows="5" value={form.message} onChange={change} />
             {errors.message && <span className="err">{errors.message}</span>}
           </div>
+          <p className="privacy-note">{x('privacyNote')}</p>
           <button className="btn btn-primary" type="submit" disabled={busy}>{t('formSend')}</button>
           {sent && <p className="ok-msg">{t('formOk')}</p>}
+          {sent && codeCheck === 'valid' && <p className="ok-msg">{x('codeValid')}</p>}
+          {sent && codeCheck === 'not_found' && <p className="err">{x('codeNotFound')}</p>}
+          {sent && codeCheck === 'wrong_email' && <p className="err">{x('codeWrongEmail')}</p>}
         </form>
       </div>
     </section>

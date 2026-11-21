@@ -13,15 +13,12 @@
 .char-btn:focus-visible { outline: 3px solid var(--accent-yellow); border-radius: 18px; }
 
 .char { position: relative; width: 100%; height: 100%; pointer-events: none; }
-.char img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  visibility: hidden; user-select: none; -webkit-user-drag: none;
-}
-.char img.on { visibility: visible; }
+.char { opacity: 0; transition: opacity 0.4s ease; }
+.char.ready { opacity: 1; }
+.char-sprite { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 800% 100%; transform-origin: 50% 94%; }
 
 /* الحالة الساكنة: جسم يتنفس + وجه فوقه (عينان / رمشة / نظارة) */
-.char-idle { position: absolute; inset: 0; transform-origin: 50% 94%; animation: breathe 3.8s ease-in-out infinite !important; }
-.char-idle.off { display: none; }
+.char-sprite.breathe { animation: breathe 3.8s ease-in-out infinite !important; }
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012, 1.02); } }
 
 /* لا تغطي الشخصية نهاية الصفحة */
@@ -32,8 +29,7 @@ footer.footer { padding-bottom: calc(var(--char-size) * 0.75 + 1rem); }
 /* وجهها في رأس المحادثة */
 .char-face { position: relative; display: block; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
   background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.85); }
-.char-face-in { position: absolute; width: 110px; height: 110px; left: -32px; top: -22px; }
-.char-face-in img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.char-face-in { position: absolute; width: 110px; height: 110px; left: -32px; top: -22px; background-repeat: no-repeat; background-size: 880px 110px; }
 .chat-win { animation: chatIn 0.3s ease !important; }
 @keyframes chatIn { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
 
@@ -41,3 +37,15 @@ footer.footer { padding-bottom: calc(var(--char-size) * 0.75 + 1rem); }
 .hero-char { width: min(340px, 75vw); aspect-ratio: 1; filter: drop-shadow(0 14px 18px rgba(13, 15, 46, 0.35)); }
 .char-about { width: min(360px, 80vw); aspect-ratio: 1; margin-inline: auto; filter: drop-shadow(0 10px 14px rgba(13, 15, 46, 0.3)); }
 .photo-slot.is-char { border: none; box-shadow: none; background: none; aspect-ratio: auto; }
+
+/* أسئلة جاهزة فوق خانة الكتابة */
+.chat-quick { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.45rem 0.6rem 0.1rem; max-height: 4.5rem; overflow-y: auto; flex-shrink: 0; border-top: 1px solid var(--border); }
+.chat-quick button { font-size: var(--fs-xs, 0.8rem); line-height: 1.5; padding: 0.15rem 0.7rem; border-radius: 999px; border: 1.5px solid var(--primary); background: var(--surface); color: var(--primary); font-weight: 600; }
+.chat-quick button:hover:not(:disabled) { background: var(--primary); color: #fff; }
+.chat-quick button:disabled { opacity: 0.5; }
+
+/* ملاحظة الخصوصية وتلميح خانة الكود */
+.privacy-note { font-size: var(--fs-xs, 0.8rem); line-height: 1.6; opacity: 0.75; margin: 0.4rem 0 0.9rem; }
+.field .hint { display: block; font-size: var(--fs-xs, 0.8rem); opacity: 0.7; margin-top: 0.25rem; }
+
+.code-box .code { user-select: all; -webkit-user-select: all; }

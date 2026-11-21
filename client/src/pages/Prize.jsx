@@ -1,3 +1,4 @@
+import { tx } from '../extraTexts';
 import { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import useSecrets, { SECRET_IDS, markSeen } from '../hooks/useSecrets';
@@ -28,7 +29,7 @@ function demoCode() {
 }
 
 export default function Prize() {
-  const { t } = useApp();
+  const { t, lang } = useApp();
   const { found, count, total } = useSecrets();
   const [copied, setCopied] = useState(false);
   const [email, setEmail] = useState('');
@@ -42,7 +43,23 @@ export default function Prize() {
   const code = !done ? null : USE_API ? savedCode : demoCode();
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(code); setCopied(true); } catch { /* تجاهل */ }
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      return;
+    } catch { /* الحافظة الحديثة تحتاج https؛ نجرّب الطريقة القديمة */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, code.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) setCopied(true);
+    } catch { /* تجاهل */ }
   };
 
   const claim = async (e) => {
@@ -125,6 +142,7 @@ export default function Prize() {
                   <label htmlFor="claim-email">{t('claimEmailLabel')}</label>
                   <input id="claim-email" type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
+                <p className="privacy-note">{tx(t, lang, 'privacyNote')}</p>
                 <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? t('claimSending') : t('claimSubmit')}</button>
                 {result && <p className="err-msg" style={{ marginTop: '0.8rem', color: 'var(--accent-red)', fontWeight: 700 }}>{t('claimReason_' + result.reason)}</p>}
               </form>

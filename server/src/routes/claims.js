@@ -3,20 +3,12 @@ import rateLimit from 'express-rate-limit';
 import Claim from '../models/Claim.js';
 import PrizeCode from '../models/PrizeCode.js';
 import SecretProof from '../models/SecretProof.js';
+import { emailKey } from '../utils.js';
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const REQUIRED_SECRETS = ['sunglasses', 'nothing', 'ai'];
-
-// توحيد البريد: أحرف صغيرة، وفي gmail نحذف النقاط وما بعد +
-function emailKey(email) {
-  const [local, domain] = email.split('@');
-  if (domain === 'gmail.com' || domain === 'googlemail.com') {
-    return local.split('+')[0].replace(/\./g, '') + '@gmail.com';
-  }
-  return email;
-}
 
 // كم كوداً بقي؟
 router.get('/status', async (_req, res) => {

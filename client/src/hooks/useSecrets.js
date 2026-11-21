@@ -27,6 +27,16 @@ function set(next) {
   listeners.forEach((l) => l());
 }
 
+// عند فتح الموقع نعيد إرسال دليلَي السرّين الأول والثاني للخادم (إن كانا مكشوفين محلياً).
+// العملية آمنة (upsert) وتصلح حالة وجود الأسرار في المتصفح دون أدلتها في الخادم.
+function syncProofs() {
+  if (!USE_API) return;
+  state.found
+    .filter((id) => id === 'sunglasses' || id === 'nothing')
+    .forEach((id) => postJson('/api/secrets', { visitorId: getVisitorId(), secret: id }).catch(() => {}));
+}
+if (typeof window !== 'undefined') syncProofs();
+
 // يظهر التهنئة مرة واحدة فقط (أول مرة). المرات التالية صامتة.
 export function unlockSecret(id) {
   if (!SECRET_IDS.includes(id) || state.found.includes(id)) return;

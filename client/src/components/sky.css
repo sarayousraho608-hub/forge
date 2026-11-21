@@ -26,7 +26,7 @@
 @keyframes drift { to { transform: translateX(340px); } }
 
 .hill { position: absolute; left: -10%; right: -10%; bottom: -26%; height: 46%; border-radius: 50%; background: #070817; box-shadow: 0 -3px 8px rgba(120, 130, 255, 0.25); }
-.sky-cat { position: absolute; left: 50%; bottom: 8%; width: 42%; transform: translateX(-62%); transform-origin: 50% 100%; animation: catBreathe 4.5s ease-in-out infinite !important; }
+.sky-cat { position: absolute; left: 50%; bottom: 9%; width: 29%; transform: translateX(-45%); transform-origin: 50% 100%; animation: catBreathe 4.5s ease-in-out infinite !important; }
 .sky-cat img, .sky-cat-svg { display: block; width: 100%; height: auto; }
 @keyframes catBreathe { 0%, 100% { scale: 1; } 50% { scale: 1.015 1.03; } }
 .cat-tail { transform-origin: 68px 116px; animation: tail 3.6s ease-in-out infinite !important; }

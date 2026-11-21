@@ -4,6 +4,7 @@ import { Sun, Moon, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { isMuted, toggleMuted } from '../sound';
 import useSecrets from '../hooks/useSecrets';
+import Logo from './Logo';
 
 // الصفحات وأقسام كل صفحة (يظهر القسم في الشريط الفرعي عندما تكونين في تلك الصفحة)
 const PAGES = [
@@ -22,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container">
-        <Link to="/" className="brand">{t('brand')}</Link>
+        <Link to="/" className="brand logo-link" aria-label="yo/sa" title="yo/sa"><Logo /></Link>
         <nav className="nav-links nav-pages">
           {PAGES.map((p) => (
             <NavLink key={p.path} to={p.path} end className={({ isActive }) => (isActive ? 'active' : '')}>

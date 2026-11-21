@@ -20,6 +20,14 @@ router.get('/summary', async (_req, res) => {
   res.json({ accepted, rejected, remaining, messages });
 });
 
+// التحقق من كود: هل هو من قائمة الأكواد المولَّدة؟ ولمن أُعطي؟  GET /api/admin/verify/FORGE-ABC123
+router.get('/verify/:code', async (req, res) => {
+  const code = String(req.params.code || '').trim().toUpperCase();
+  const p = await PrizeCode.findOne({ code }).lean();
+  if (!p) return res.json({ valid: false });
+  res.json({ valid: true, claimed: Boolean(p.claimedBy), claimedBy: p.claimedBy, claimedAt: p.claimedAt });
+});
+
 // الطلبات: ?status=accepted أو rejected
 router.get('/claims', async (req, res) => {
   const filter = ['accepted', 'rejected'].includes(req.query.status) ? { status: req.query.status } : {};

@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import Character, { CharacterFace } from './Character';
 import { unlockSecret } from '../hooks/useSecrets';
-import { SECRET_WORDS } from '../config';
+import { SECRET_WORDS, PROFILE } from '../config';
+import { QUICK } from '../quickQuestions';
 import { USE_API, postJson } from '../api';
 import { getVisitorId } from '../visitor';
 import { playSend, playReply } from '../sound';
@@ -54,6 +55,20 @@ export default function SmartAssistant() {
     } catch {
       return t('chatError');
     }
+  };
+
+  // سؤال جاهز: يُعرض السؤال ثم جوابه المكتوب مسبقاً (بلا طلب للخادم)
+  const askQuick = (item) => {
+    if (typing) return;
+    playSend();
+    setMessages((m) => [...m, { from: 'me', text: item.q[lang] || item.q.en }]);
+    setTyping(true);
+    timers.current.push(setTimeout(() => {
+      const a = item.a[lang] || item.a.en;
+      setTyping(false);
+      setMessages((m) => [...m, { from: 'bot', text: typeof a === 'function' ? a({ available: PROFILE.available }) : a }]);
+      playReply();
+    }, 550));
   };
 
   const send = async (e) => {
@@ -108,7 +123,10 @@ export default function SmartAssistant() {
       {open && (
         <div className="glow-box chat-win" style={win} role="dialog" aria-label={t('chatTitle')}>
           <div style={head}>
-            <CharacterFace />
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: 700 }}>
+              <CharacterFace />
+              <span>{t('chatTitle')}</span>
+            </span>
             <button onClick={() => setOpen(false)}
               style={{ background: 'none', border: 'none', color: '#fff', fontWeight: 700 }}>
               {t('chatClose')}
@@ -116,13 +134,23 @@ export default function SmartAssistant() {
           </div>
 
           <div ref={listRef} className="chat-msgs"
-            style={{ padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1, minHeight: 0 }}>
+            style={{ padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1, minHeight: 0, overflowY: 'auto' }}>
             <div className="chat-bubble" style={bubble(false)}>{t('chatGreeting')}</div>
             {messages.map((m, i) => (
               <div key={i} className="chat-bubble" style={bubble(m.from === 'me')}>{m.text}</div>
             ))}
             {typing && <div className="chat-bubble" style={bubble(false)}>…</div>}
           </div>
+
+          {QUICK.length > 0 && (
+            <div className="chat-quick">
+              {QUICK.map((item, i) => (
+                <button key={i} type="button" onClick={() => askQuick(item)} disabled={typing}>
+                  {item.q[lang] || item.q.en}
+                </button>
+              ))}
+            </div>
+          )}
 
           <form onSubmit={send} style={{ display: 'flex', gap: '0.4rem', padding: '0.6rem', borderTop: '1px solid var(--border)' }}>
             <input

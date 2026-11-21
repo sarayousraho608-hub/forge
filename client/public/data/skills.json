@@ -7,7 +7,7 @@
   { "id": 5, "status": "learning", "name": "Node.js", "group": "Backend", "level": 55 },
   { "id": 6, "status": "learning", "name": "Express", "group": "Backend", "level": 50 },
   { "id": 7, "status": "learning", "name": "MongoDB", "group": "Database", "level": 45 },
-  { "id": 8, "status": "learning", "name": { "ar": "✏️ مهارة أتعلمها", "en": "✏️ A skill I am learning" }, "group": "—", "level": 30 },
+  { "id": 8, "status": "learning", "name": { "ar": "✏️ مهارة أمها", "en": "✏️ A skill I am learning" }, "group": "—", "level": 30 },
 
   { "id": 9, "status": "planned", "name": "TypeScript", "group": "Frontend", "level": 5 },
   { "id": 10, "status": "planned", "name": { "ar": "✏️ مهارة سأتعلمها", "en": "✏️ A skill I will learn" }, "group": "—", "level": 0 }
