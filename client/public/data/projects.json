@@ -1,59 +1,264 @@
 [
   {
-    "id": 1, "status": "past", "progress": 100, "start": "2026-06-01", "end": "2026-07-15",
-    "title": { "ar": "✏️ مشروع منجَز", "en": "✏️ A finished project" },
-    "desc": { "ar": "اكتبي هنا وصفاً قصيراً للمشروع.", "en": "Write a short description of the project here." },
-    "tags": ["React", "CSS"], "image": "",
-    "details": {
-      "done": { "ar": ["✏️ ما أنجزتِه في هذا المشروع"], "en": ["✏️ What you did in this project"] },
-      "todo": { "ar": [], "en": [] },
-      "problems": { "ar": [], "en": [] },
-      "tech": { "ar": ["React", "CSS"], "en": ["React", "CSS"] }
-    }
-  },
-  {
-    "id": 2, "status": "past", "progress": 100, "start": "2026-03-01", "end": "2026-04-20",
-    "title": { "ar": "✏️ مشروع منجَز آخر", "en": "✏️ Another finished project" },
-    "desc": { "ar": "وصف قصير آخر.", "en": "Another short description." },
-    "tags": ["JavaScript"], "image": "",
-    "details": {
-      "done": { "ar": ["✏️ ..."], "en": ["✏️ ..."] },
-      "todo": { "ar": [], "en": [] },
-      "problems": { "ar": [], "en": [] },
-      "tech": { "ar": ["JavaScript"], "en": ["JavaScript"] }
-    }
-  },
-  {
-    "id": 3, "status": "current", "progress": 40, "start": "2026-11-13", "end": "2026-11-17",
-    "title": { "ar": "موقع ITC Forge", "en": "ITC Forge website" },
-    "desc": { "ar": "هذا الموقع نفسه: واجهة React وخادم Express وذكاء اصطناعي.", "en": "This very site: React frontend, Express backend and AI." },
-    "tags": ["React", "Node.js", "MongoDB"], "image": "",
+    "id": 1,
+    "status": "past",
+    "progress": 100,
+    "start": "2026-11-01",
+    "end": "2026-11-05",
+    "title": {
+      "ar": "موقع نادي ITC",
+      "en": "ITC Club Website"
+    },
+    "desc": {
+      "ar": "موقع يعرض نشاطات نادي ITC وورشاته الأسبوعية، مزود بروبوت محادثة بالذكاء الاصطناعي للرد على استفسارات الزوار وتفاصيل النادي.",
+      "en": "A website showcasing ITC Club's activities and weekly workshops, featuring an AI-powered chatbot to answer inquiries about the club."
+    },
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "AI API"
+    ],
+    "image": "",
     "details": {
       "done": {
-        "ar": ["بناء الواجهة كاملة بالعربية والإنجليزية", "المظهر الفاتح والداكن", "صفحة الأسرار والجائزة"],
-        "en": ["Built the full frontend in Arabic and English", "Light and dark themes", "Secrets and prize page"]
+        "ar": [
+          "تصميم واجهة أمامية بألوان النادي الأساسية (الأحمر والاصفر).",
+          "بناء واجهة خلفية تحتوي على بيانات ومعلومات النادي.",
+          "برمجة روبوت محادثة يجيب عن الأسئلة انطلاقاً من ملفات الواجهة الخلفية."
+        ],
+        "en": [
+          "Designed the frontend using the club's primary colors (red and black).",
+          "Built a backend storing the club's data and information.",
+          "Programmed a chatbot that answers questions based on backend files."
+        ]
       },
       "todo": {
-        "ar": ["الخادم وقاعدة البيانات", "المساعد الذكي", "النشر"],
-        "en": ["Server and database", "The AI assistant", "Deployment"]
+        "ar": [
+          "اكتمل المشروع بنجاح وهو منشور على GitHub للاطلاع عليه."
+        ],
+        "en": [
+          "Completed successfully and published on GitHub for public viewing."
+        ]
       },
       "problems": {
-        "ar": ["✏️ اكتبي مشكلة لم تُحل بعد"],
-        "en": ["✏️ Write a problem not solved yet"]
+        "ar": [
+          "ضيق الوقت، لكن التحدي كان إنجازه في الموعد المحدد وقد تم.",
+          "مشكلة في ربط الذكاء الاصطناعي بالدردشة بسبب مزود خدمة الـ API نفسه."
+        ],
+        "en": [
+          "Tight deadline, though the main goal was finishing on time—and it worked.",
+          "AI chat integration issues caused by the third-party API provider."
+        ]
       },
-      "tech": { "ar": ["Express", "MongoDB Atlas", "Gemini API", "Vercel و Render"], "en": ["Express", "MongoDB Atlas", "Gemini API", "Vercel & Render"] }
+      "tech": {
+        "ar": [
+          "دمج API لتطوير الردود وتجاوز قيود الردود المبرمجة مسبقاً."
+        ],
+        "en": [
+          "API integration to upgrade static responses into dynamic AI replies."
+        ]
+      }
     }
   },
   {
-    "id": 4, "status": "future", "progress": 0, "start": "2027-01-10", "end": "2027-03-01",
-    "title": { "ar": "✏️ مشروع قادم", "en": "✏️ An upcoming project" },
-    "desc": { "ar": "فكرة تخططين لها.", "en": "An idea you are planning." },
-    "tags": ["Next.js"], "image": "",
+    "id": 2,
+    "status": "past",
+    "progress": 100,
+    "start": "2024-01-01",
+    "end": "2024-01-07",
+    "title": {
+      "ar": "لعبة حجرة ورقة مقص",
+      "en": "Rock, Paper, Scissors Game"
+    },
+    "desc": {
+      "ar": "لعبة من ثلاث جولات تحسب نقاطك تلقائياً؛ تضيف نقطة عند الفوز وتنقص عند الخسارة، ثم تحدد الفائز وتتيح لك بدء جولة جديدة.",
+      "en": "A three-round game that tracks your score—adding a point on a win and deducting on a loss—before declaring the winner and offering a rematch."
+    },
+    "tags": [
+      "Python"
+    ],
+    "image": "",
     "details": {
-      "done": { "ar": [], "en": [] },
-      "todo": { "ar": ["✏️ الخطوات المخطط لها"], "en": ["✏️ Planned steps"] },
-      "problems": { "ar": [], "en": [] },
-      "tech": { "ar": ["Next.js"], "en": ["Next.js"] }
+      "done": {
+        "ar": [
+          "أول مشروع لي بلغة بايثون؛ كان بسيطاً وبدائياً.",
+          "اختيار عشوائي من بين 3 عناصر (حجرة، ورقة، مقص).",
+          "احتساب النقاط تلقائياً بعد 3 جولات.",
+          "تحديد الفائز وإعادة اللعب عند الطلب."
+        ],
+        "en": [
+          "My very first Python project—simple and beginner-friendly.",
+          "Randomized selection among 3 elements (Rock, Paper, Scissors).",
+          "Automatic score calculation after 3 rounds.",
+          "Winner declaration with an option to play again."
+        ]
+      },
+      "todo": {
+        "ar": [
+          "ضاع الكود في الأرشيف... لكن الذكرى باقية!"
+        ],
+        "en": [
+          "Lost in the archives... but the memory remains!"
+        ]
+      },
+      "problems": {
+        "ar": [
+          "كيفية تحويل الكود من سطر الأوامر (Terminal) إلى واجهة مناسبة للمستخدم العادي."
+        ],
+        "en": [
+          "Figuring out how to transition the code from a CLI to a user-friendly interface."
+        ]
+      },
+      "tech": {
+        "ar": [
+          "بايثون (Python)",
+          "استخدام القوائم والاختيار العشوائي (Random)"
+        ],
+        "en": [
+          "Python",
+          "Lists and random selection (Random module)"
+        ]
+      }
+    }
+  },
+  {
+    "id": 3,
+    "status": "current",
+    "progress": 85,
+    "start": "2026-11-12",
+    "end": "2026-12-31",
+    "title": {
+      "ar": "معرض أعمالي التفاعلي",
+      "en": "Interactive Portfolio"
+    },
+    "desc": {
+      "ar": "هذا الموقع نفسه؛ أعتبره معرضاً حياً وتفاعلياً لأعمالي ومشاريعي وتجاربي البرمجية.",
+      "en": "This very website—a live, interactive showcase of my work, projects, and coding experiments."
+    },
+    "tags": [
+      "React",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "MongoDB",
+      "API"
+    ],
+    "image": "",
+    "details": {
+      "done": {
+        "ar": [
+          "دعم اللغتين العربية والإنجليزية مع مؤثرات صوتية تفاعلية.",
+          "ربط قاعدة بيانات لتخزين الرسائل، البريد الإلكتروني، التاريخ، والأكواد.",
+          "إخفاء 3 ألغاز تفاعلية تمنح الزائر كوداً خاصاً من بين 100 كود.",
+          "إضافة مساعد ذكي يرد على الأسئلة ويتفاعل مع الزوار.",
+          "دعم المظهر الفاتح والداكن بواجهة بنفسجية متحركة."
+        ],
+        "en": [
+          "Bilingual support (Arabic & English) with interactive sound effects.",
+          "Database integration to store messages, emails, dates, and promo codes.",
+          "Hid 3 interactive puzzles rewarding visitors with 1 of 100 unique codes.",
+          "Integrated an AI assistant to answer questions and interact with users.",
+          "Light and dark mode support with an animated purple-themed UI."
+        ]
+      },
+      "todo": {
+        "ar": [
+          "نشر الموقع رسمياً والاستمرار في تطويره."
+        ],
+        "en": [
+          "Deploy the website and continue iterating on new features."
+        ]
+      },
+      "problems": {
+        "ar": [
+          "لا توجد مشاكل عالقة حتى الآن."
+          "حتى قرر حاسوبي الموت قبل نهاية المشروع "
+        ],
+        "en": [
+          "No unsolved issues so far."
+          "Until my computer decided to die right before the project ended."
+        ]
+      },
+      "tech": {
+        "ar": [
+          "React",
+          "Express & Node.js",
+          "MongoDB Atlas و Mongoose",
+          "ذاكرة مؤقتة (Cache) مع ترويسة X-Cache",
+          "Gemini API",
+          "Vercel و Render"
+        ],
+        "en": [
+          "React",
+          "Express & Node.js",
+          "MongoDB Atlas & Mongoose",
+          "In-memory cache with X-Cache header",
+          "Gemini API",
+          "Vercel & Render"
+        ]
+      }
+    }
+  },
+  {
+    "id": 4,
+    "status": "future",
+    "progress": 0,
+    "start": "2027-01-01",
+    "end": "2028-01-01",
+    "title": {
+      "ar": "منصة التعاون الإبداعي وبناء المشاريع",
+      "en": "Collaborative Creative & Project Platform"
+    },
+    "desc": {
+      "ar": "منصة تجمع المبدعين في الرسم، الكتابة، البرمجة، والموسيقى لتسهيل التواصل والعمل المشترك على مشاريع ضخمة كصناعة الألعاب والمسلسلات.",
+      "en": "A platform uniting creators across art, writing, coding, and music to collaborate seamlessly on ambitious projects like games and animated series."
+    },
+    "tags": [
+      "React",
+      "Node.js",
+      "Auth.js",
+      "Database"
+    ],
+    "image": "",
+    "details": {
+      "done": {
+        "ar": [
+          "في مرحلة التخطيط فقط."
+        ],
+        "en": [
+          "Currently in planning phase."
+        ]
+      },
+      "todo": {
+        "ar": [
+          "تصميم وبناء واجهة مستخدم حديثة وتفاعلية.",
+          "ربط المنصة بقاعدة بيانات لحفظ حسابات المستخدمين ومشاريعهم.",
+          "تفعيل نظام تسجيل الدخول والتواصل المباشر لتشكيل فرق العمل."
+        ],
+        "en": [
+          "Design and build a modern, intuitive user interface.",
+          "Connect a backend database to store user profiles and projects.",
+          "Implement authentication and real-time communication for team building."
+        ]
+      },
+      "problems": {
+        "ar": [],
+        "en": []
+      },
+      "tech": {
+        "ar": [
+          "Auth.js",
+          "React",
+          "Node.js & MongoDB"
+        ],
+        "en": [
+          "Auth.js",
+          "React",
+          "Node.js & MongoDB"
+        ]
+      }
     }
   }
 ]
