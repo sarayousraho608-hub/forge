@@ -24,14 +24,16 @@ router.post('/', limiter, async (req, res) => {
 
   // الكود اختياري: نتحقق أنه موجود في القائمة وأنه سُلِّم لنفس البريد (بعد التوحيد)
   let codeStatus = 'none';
+  let prize = null;
   if (code) {
     const doc = await PrizeCode.findOne({ code }).lean();
     if (!doc) codeStatus = 'not_found';
     else if (!doc.claimedBy) codeStatus = 'unclaimed';
     else codeStatus = emailKey(doc.claimedBy) === emailKey(email) ? 'valid' : 'wrong_email';
+    if (codeStatus === 'valid') prize = doc._id;
   }
 
-  await Message.create({ name, email, message, code, codeStatus, ip: req.ip });
+  await Message.create({ name, email, message, code, codeStatus, prize, ip: req.ip });
   // للزائر: نوضّح السبب (غير موجود / لبريد آخر). التخمين محدود بـ 5 رسائل كل 10 دقائق
   res.status(201).json({ ok: true, codeCheck: codeStatus === 'unclaimed' ? 'not_found' : codeStatus });
 });

@@ -46,8 +46,8 @@ router.post('/', limiter, async (req, res) => {
   if (!prize) return reject('sold_out');
 
   try {
-    await Claim.create({ ...base, status: 'accepted', code: prize.code });
-    return res.status(201).json({ status: 'accepted', code: prize.code });
+    await Claim.create({ ...base, status: 'accepted', code: prize.code, prize: prize._id });
+    return res.status(201).json({ status: 'accepted', code: prize.code, prize: prize._id });
   } catch (err) {
     if (err.code === 11000) {
       // طلبان متزامنان لنفس البريد: نُرجع الكود إلى المخزن

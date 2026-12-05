@@ -14,6 +14,7 @@ function readBio() {
 }
 
 const memo = new Map();
+export function clearSiteContext() { memo.clear(); }
 
 export async function getSiteContext(lang) {
   const hit = memo.get(lang);

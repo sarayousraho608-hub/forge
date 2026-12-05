@@ -14,6 +14,6 @@ const schema = new mongoose.Schema({
   link: { type: String, default: '' },
   details: mongoose.Schema.Types.Mixed, // { done, todo, problems, tech } كل واحد { ar:[], en:[] }
   order: { type: Number, default: 0 },
-}, { toJSON: { versionKey: false, transform(_d, ret) { ret.id = ret._id; delete ret._id; } } });
+}, { timestamps: true, toJSON: { versionKey: false, transform(_d, ret) { ret.id = ret._id; delete ret._id; } } });
 
 export default mongoose.model('Project', schema);

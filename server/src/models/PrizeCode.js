@@ -5,4 +5,4 @@ export default mongoose.model('PrizeCode', new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   claimedBy: { type: String, default: null },
   claimedAt: { type: Date, default: null },
-}));
+}, { timestamps: true }));

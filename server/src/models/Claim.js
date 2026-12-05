@@ -7,6 +7,7 @@ const schema = new mongoose.Schema({
   status: { type: String, enum: ['accepted', 'rejected'], required: true },
   reason: { type: String, default: '' },
   code: { type: String, default: null },
+  prize: { type: mongoose.Schema.Types.ObjectId, ref: 'PrizeCode', default: null }, // ربط (ref) بالكود المُسلَّم
   ip: String,
   userAgent: String,
 }, { timestamps: true });
